@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { Arrow, Book, instagram, Wordmark } from "./common";
+import { Book, instagram, Wordmark } from "./common";
 import Hero from "./hero";
 import Navigation from "./navigation";
+import ScrollEffects from "./scroll-effects";
 
 const services = [
   ["Cuts & styling", "Haircuts, washes and blowouts, curls, and flat iron styling. Bring a photo or talk through a shape that works with your natural texture."],
@@ -31,12 +32,13 @@ export default function Home() {
     <>
       <Navigation />
       <main>
+        <ScrollEffects />
         <Hero />
         <section id="services" className="section services">
-          <div className="crop">
+          <div className="crop" data-reveal>
             <Image src="/images/cut.webp" alt="A stylist trimming a section of hair" fill />
           </div>
-          <div className="service-menu">
+          <div className="service-menu" data-reveal>
             <p className="label">Hairplay-Zone</p>
             <h2>Our services</h2>
             <div className="list">
@@ -51,16 +53,16 @@ export default function Home() {
           </div>
         </section>
         <section id="lookbook" className="section lookbook">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="label">Style inspiration</p>
               <h2>The lookbook</h2>
             </div>
-            <a className="text-link" href={instagram}>See our work on Instagram <Arrow /></a>
+            <a className="text-link" href={instagram}>See our work on Instagram</a>
           </div>
           <div className="looks">
             {looks.map(([src, title, alt]) => (
-              <figure key={src}>
+              <figure key={src} data-reveal>
                 <div className="crop">
                   <Image src={`/images/${src}.webp`} alt={alt} fill />
                 </div>
@@ -69,7 +71,7 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section id="faq" className="section faq">
+        <section id="faq" className="section faq" data-reveal>
           <div>
             <p className="label">FAQs</p>
             <h2>Before your visit</h2>
@@ -87,10 +89,10 @@ export default function Home() {
           <div className="backdrop">
             <Image src="/images/stylist.webp" alt="" fill />
           </div>
-          <h2 id="booking-title">Take a seat</h2>
+          <h2 id="booking-title" data-reveal>Take a seat</h2>
           <Book />
         </section>
-        <section id="visit" className="section visit">
+        <section id="visit" className="section visit" data-reveal>
           <div>
             <p className="label">Nakhipot, Lalitpur</p>
             <h2>Visit us</h2>
@@ -99,7 +101,7 @@ export default function Home() {
             <div>
               <h3>The salon</h3>
               <address>Bishal Chowk, Nakhipot Road<br />Lalitpur 44700, Nepal</address>
-              <a className="text-link" href={map}>Get directions <Arrow /></a>
+              <a className="text-link" href={map}>Get directions</a>
             </div>
             <div>
               <h3>Opening hours</h3>
@@ -116,7 +118,7 @@ export default function Home() {
       <footer>
         <Wordmark />
         <small>© {new Date().getFullYear()} Hairplay-Zone</small>
-        <a href="#home">Back to top <Arrow angle={-90} /></a>
+        <a href="#home">Back to top</a>
       </footer>
     </>
   );
