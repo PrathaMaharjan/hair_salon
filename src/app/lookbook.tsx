@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { instagram } from "./common";
 
 const looks = [
@@ -13,21 +13,36 @@ const looks = [
   { src: "waves", title: "Chestnut waves", alt: "Long chestnut waves with soft layers", position: "84% center" },
 ];
 
+// Keep one photo to the left of the viewport. After scrolling settles, move
+// offscreen photos around the row without changing the visible composition.
+function recenter(gallery: HTMLDivElement) {
+  const cards = Array.from(gallery.querySelectorAll("figure"));
+  const current = cards.findIndex(card => Math.abs(card.offsetLeft - gallery.scrollLeft) < 2);
+  if (current < 0 || gallery.scrollWidth <= gallery.clientWidth) return;
+
+  const previous = (current + cards.length - 1) % cards.length;
+  if (cards[previous].offsetLeft === 0) return;
+  cards.forEach((card, index) => {
+    card.style.order = String((index - previous + cards.length) % cards.length);
+  });
+  gallery.scrollTo({ left: cards[current].offsetLeft, behavior: "instant" });
+}
+
 export default function Lookbook() {
   const track = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (track.current) recenter(track.current);
+  }, []);
 
   function move(direction: number) {
     const gallery = track.current;
     if (!gallery) return;
-    const [first, second] = gallery.querySelectorAll("figure");
-    if (!second) return;
-
-    // Measure the actual card spacing so arrows and touch scrolling share snap points.
-    const step = second.offsetLeft - first.offsetLeft;
-    const last = Math.round((gallery.scrollWidth - gallery.clientWidth) / step);
-    const current = Math.round(gallery.scrollLeft / step);
-    const next = (current + direction + last + 1) % (last + 1);
-    gallery.scrollTo({ left: next * step });
+    recenter(gallery);
+    const first = gallery.querySelector("figure");
+    if (!first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(gallery).columnGap);
+    gallery.scrollBy({ left: direction * step });
   }
 
   return (
@@ -60,7 +75,8 @@ export default function Lookbook() {
             </button>
           ))}
         </div>
-        <div className="looks" id="styles" ref={track} tabIndex={0} role="group" aria-label="Hairstyles">
+        <div className="looks" id="styles" ref={track} onScrollEnd={event => recenter(event.currentTarget)}
+          tabIndex={0} role="group" aria-label="Hairstyles">
           {looks.map(({ src, title, alt, position }) => (
             <figure key={src} data-reveal>
               <div className="crop">

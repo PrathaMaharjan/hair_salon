@@ -49,9 +49,10 @@ export default function Home() {
         </section>
         <Lookbook />
         <section id="faq" className="section faq" data-reveal>
-          <div>
+          <div className="faq-intro">
             <p className="label">FAQs</p>
             <h2>Before your visit</h2>
+            <p className="faq-note">For advice on a cut or colour, <a href="tel:+9779749425211">give us a call</a>.</p>
           </div>
           <div className="list">
             {questions.map(([question, answer]) => (

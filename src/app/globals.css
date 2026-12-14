@@ -268,6 +268,7 @@ details p { padding: 0 24px 22px 0; font-weight: 400; max-width: 54ch; }
 .gallery-controls button:first-child svg { transform: rotate(180deg); }
 .gallery-controls button:is(:hover, :focus-visible) { background: var(--taupe); color: white; }
 .looks {
+  position: relative;
   --gap: 2vw;
   display: grid;
   grid-auto-flow: column;
@@ -278,7 +279,7 @@ details p { padding: 0 24px 22px 0; font-weight: 400; max-width: 54ch; }
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
-.looks figure { scroll-snap-align: start; }
+.looks figure { scroll-snap-align: start; scroll-snap-stop: always; }
 .looks figure:nth-child(even) { margin-top: 4.5vw; }
 figcaption { font-size: clamp(18px, 1.5vw, 30px); margin-top: 16px; }
 .faq {
@@ -287,6 +288,15 @@ figcaption { font-size: clamp(18px, 1.5vw, 30px); margin-top: 16px; }
   gap: 6%;
   padding-top: 0;
   scroll-margin-top: 60px;
+}
+.faq-note { margin-top: 20px; line-height: 1.7; max-width: 34ch; }
+.faq-note a { color: var(--umber); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+@media (min-width: 741px) {
+  .faq-intro {
+    position: sticky;
+    top: calc(var(--header) + 36px);
+    align-self: start;
+  }
 }
 .faq .list { margin: 0; }
 .faq summary { line-height: 1.4; padding-block: clamp(26px, 2.2vw, 38px); }
