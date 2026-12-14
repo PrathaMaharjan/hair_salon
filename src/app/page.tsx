@@ -1,69 +1,96 @@
 import Image from "next/image";
+import { Arrow, Book, instagram, Wordmark } from "./common";
+import Hero from "./hero";
+import Navigation from "./navigation";
+
+const services = [
+  ["Cuts & styling", "Haircuts, washes and blowouts, curls, and flat iron styling. Bring a photo or talk through a shape that works with your natural texture."],
+  ["Colour & highlights", "Choose a full colour change, a root touch-up or grey coverage. For dimension, ask about balayage, babylights, highlights or ombré."],
+  ["Treatments & texture", "Hair and oil spas, Olaplex treatments, keratin smoothing, straightening and perms. Ask your stylist which option fits your hair and routine."],
+  ["Barbering", "Keep the sides short with a taper or fade, shape your beard with a trim, or book a clean shave."],
+  ["Beauty & nails", "Facials, threading and waxing, plus manicures, pedicures and nail extensions."],
+];
+
+const looks = [
+  ["fringe", "Soft layers", "Shoulder-length layers with a wispy fringe"],
+  ["fade", "Low taper", "Short textured crop with a low taper fade"],
+  ["balayage", "Caramel balayage", "Caramel highlights through long brunette waves"],
+];
+
+const map = "https://www.google.com/maps/place/Hairplay-Zone/@27.6559441,85.3199154,17z/data=!4m6!3m5!1s0x39eb19f05e7cd625:0xdde2bea4c1518f5c!8m2!3d27.6559441!4d85.3199154!16s%2Fg%2F11h9pl9ylg";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navigation />
+      <main>
+        <Hero />
+        <section id="services" className="section services">
+          <div className="crop">
+            <Image src="/images/cut.webp" alt="A stylist trimming a section of hair" fill />
+          </div>
+          <div className="service-menu">
+            <p className="label">Hairplay-Zone</p>
+            <h2>Our <em>services</em></h2>
+            <div className="list">
+              {services.map(([name, description]) => (
+                <details key={name} name="service">
+                  <summary>{name}</summary>
+                  <p>{description}</p>
+                </details>
+              ))}
+            </div>
+            <Book />
+          </div>
+        </section>
+        <section id="lookbook" className="section lookbook">
+          <div className="section-heading">
+            <div>
+              <p className="label">Style inspiration</p>
+              <h2>The <em>lookbook</em></h2>
+            </div>
+            <a className="text-link" href={instagram}>See our work on Instagram <Arrow /></a>
+          </div>
+          <div className="looks">
+            {looks.map(([src, title, alt]) => (
+              <figure key={src}>
+                <div className="crop">
+                  <Image src={`/images/${src}.webp`} alt={alt} fill />
+                </div>
+                <figcaption>{title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+        <section id="visit" className="section visit">
+          <div>
+            <p className="label">Nakhipot, Lalitpur</p>
+            <h2>Visit <em>us</em></h2>
+            <Book />
+          </div>
+          <div className="details">
+            <div>
+              <h3>The salon</h3>
+              <address>Bishal Chowk – Nakhipot Road<br />Lalitpur 44700, Nepal</address>
+              <a className="text-link" href={map}>Get directions <Arrow /></a>
+            </div>
+            <div>
+              <h3>Opening hours</h3>
+              <p>Every day<br />10 am – 7 pm</p>
+            </div>
+            <div>
+              <h3>Appointments</h3>
+              <a href="tel:+9779749425211">+977 974 942 5211</a><br />
+              <a href={instagram}>@hairplayzone</a>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+      <footer>
+        <Wordmark />
+        <small>© {new Date().getFullYear()} Hairplay-Zone</small>
+        <a href="#home">Back to top <Arrow angle={-90} /></a>
+      </footer>
+    </>
   );
 }

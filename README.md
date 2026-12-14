@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hairplay-Zone
 
-## Getting Started
+A static Next.js website for a unisex salon in Nakhipot, Lalitpur. The appointment buttons open the salon’s existing Chairlyo booking page. The site collects no booking data.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node.js 22 and npm. Run `npm ci`, then `npm run dev`. The development server defaults to http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Static build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run lint` and `npm run build`. Preview the exported site with `npm start`. Deploy the contents of `out/` at the root of a static host. No application server or environment variables are required.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Edit booking and Instagram links in `src/app/common.tsx`.
+- Edit services, lookbook captions, opening hours, directions and the booking contact in `src/app/page.tsx`.
+- The images in `public/images/` are AI-generated style references. Replace them with salon photography as needed. The three wide portraits in `src/app/hero.tsx` leave space on the left for the headline.
+- Instrument Serif and DM Sans are self-hosted. Their licenses are in `src/app/fonts/`.
