@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Book, instagram, Wordmark } from "./common";
 import Hero from "./hero";
+import Lookbook from "./lookbook";
 import Navigation from "./navigation";
 import ScrollEffects from "./scroll-effects";
 
@@ -10,12 +11,6 @@ const services = [
   ["Treatments & texture", "Hair and oil spas, Olaplex treatments, keratin smoothing, straightening and perms. Ask your stylist which option fits your hair and routine."],
   ["Barbering", "Keep the sides short with a taper or fade, shape your beard with a trim, or book a clean shave."],
   ["Beauty & nails", "Facials, threading and waxing, plus manicures, pedicures and nail extensions."],
-];
-
-const looks = [
-  ["fringe", "Soft layers", "Shoulder-length layers with a wispy fringe"],
-  ["fade", "Low taper", "Short textured crop with a low taper fade"],
-  ["balayage", "Caramel balayage", "Caramel highlights through long brunette waves"],
 ];
 
 const questions = [
@@ -52,25 +47,7 @@ export default function Home() {
             <Book />
           </div>
         </section>
-        <section id="lookbook" className="section lookbook">
-          <div className="section-heading" data-reveal>
-            <div>
-              <p className="label">Style inspiration</p>
-              <h2>The lookbook</h2>
-            </div>
-            <a className="text-link" href={instagram}>See our work on Instagram</a>
-          </div>
-          <div className="looks">
-            {looks.map(([src, title, alt]) => (
-              <figure key={src} data-reveal>
-                <div className="crop">
-                  <Image src={`/images/${src}.webp`} alt={alt} fill />
-                </div>
-                <figcaption>{title}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        <Lookbook />
         <section id="faq" className="section faq" data-reveal>
           <div>
             <p className="label">FAQs</p>

@@ -13,6 +13,7 @@ Run `npm run lint` and `npm run build`. Preview the exported site with `npm star
 ## Content
 
 - Edit booking and Instagram links in `src/app/common.tsx`.
-- Edit services, lookbook captions, FAQs, opening hours, directions and the booking contact in `src/app/page.tsx`.
+- Edit services, FAQs, opening hours, directions and the booking contact in `src/app/page.tsx`.
+- To add a look, put the WebP file in `public/images/` and add its filename without the extension, caption and alt text to `looks` in `src/app/lookbook.tsx`. The optional `position` controls the crop.
 - The images in `public/images/` are generated illustrations of the salon experience and hairstyle ideas. Replace them with salon photography as available. The single hero photo (`salon.webp`) needs space for text on the left. The booking banner uses `stylist.webp` as a fixed background clipped to the section. Reduced-motion mode keeps both images in the regular page flow.
 - DM Sans is self-hosted. Its license is in `src/app/fonts/`.
