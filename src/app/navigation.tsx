@@ -7,6 +7,7 @@ const links = [
   ["home", "Home"],
   ["services", "Services"],
   ["lookbook", "Lookbook"],
+  ["faq", "FAQ"],
   ["visit", "Visit us"],
 ];
 

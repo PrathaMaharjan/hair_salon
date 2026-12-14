@@ -17,6 +17,13 @@ const looks = [
   ["balayage", "Caramel balayage", "Caramel highlights through long brunette waves"],
 ];
 
+const questions = [
+  ["How do I book an appointment?", "Choose Book now, then pick a date and time. Select your service and stylist, add your contact details and confirm the appointment."],
+  ["Can I book for two people?", "Yes. Choose “Book a Group Appointment” on the booking page to arrange visits for two or more people together."],
+  ["What should I bring to my first visit?", "Bring a photo of a cut or colour you like. If you’re planning a colour change, tell your stylist about any dyes or treatments you’ve used recently."],
+  ["How can I check the price?", "Select a service on the booking page to see the price and estimated time before you confirm. For help choosing a service, call the salon."],
+];
+
 const map = "https://www.google.com/maps/place/Hairplay-Zone/@27.6559441,85.3199154,17z/data=!4m6!3m5!1s0x39eb19f05e7cd625:0xdde2bea4c1518f5c!8m2!3d27.6559441!4d85.3199154!16s%2Fg%2F11h9pl9ylg";
 
 export default function Home() {
@@ -31,7 +38,7 @@ export default function Home() {
           </div>
           <div className="service-menu">
             <p className="label">Hairplay-Zone</p>
-            <h2>Our <em>services</em></h2>
+            <h2>Our services</h2>
             <div className="list">
               {services.map(([name, description]) => (
                 <details key={name} name="service">
@@ -47,7 +54,7 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="label">Style inspiration</p>
-              <h2>The <em>lookbook</em></h2>
+              <h2>The lookbook</h2>
             </div>
             <a className="text-link" href={instagram}>See our work on Instagram <Arrow /></a>
           </div>
@@ -62,11 +69,31 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <section id="faq" className="section faq">
+          <div>
+            <p className="label">FAQs</p>
+            <h2>Before your visit</h2>
+          </div>
+          <div className="list">
+            {questions.map(([question, answer]) => (
+              <details key={question} name="question">
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className="booking" aria-labelledby="booking-title">
+          <div className="backdrop">
+            <Image src="/images/stylist.webp" alt="" fill />
+          </div>
+          <h2 id="booking-title">Take a seat</h2>
+          <Book />
+        </section>
         <section id="visit" className="section visit">
           <div>
             <p className="label">Nakhipot, Lalitpur</p>
-            <h2>Visit <em>us</em></h2>
-            <Book />
+            <h2>Visit us</h2>
           </div>
           <div className="details">
             <div>

@@ -2,7 +2,7 @@ export const instagram = "https://www.instagram.com/hairplayzone/";
 const booking = "https://hairplay.crm.chairlyo.com/external-link/hairplaylalitpur";
 
 export function Wordmark() {
-  return <a href="#home" className="wordmark" aria-label="Hairplay-Zone home">Hairplay<em>Zone</em></a>;
+  return <a href="#home" className="wordmark" aria-label="Hairplay-Zone home">Hairplay<span>Zone</span></a>;
 }
 
 export function Arrow({ angle = -45 }: { angle?: number }) {

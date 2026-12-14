@@ -2,15 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const display = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-latin-400-normal.woff2", style: "normal" },
-    { path: "./fonts/instrument-serif-latin-400-italic.woff2", style: "italic" },
-  ],
-  variable: "--display",
-  adjustFontFallback: "Times New Roman",
-});
-
 const sans = localFont({
   src: "./fonts/dm-sans-latin-wght-normal.woff2",
   weight: "100 900",
@@ -24,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>{children}</body>
     </html>
   );
