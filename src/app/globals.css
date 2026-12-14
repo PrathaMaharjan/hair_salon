@@ -41,7 +41,32 @@ header {
   top: 0;
   z-index: 5;
   height: var(--header);
-  background: var(--paper);
+  margin-bottom: calc(-1 * var(--header));
+  background-color: var(--paper);
+  transition: color .25s, background-color .25s;
+}
+header.over-hero {
+  color: white;
+  background-color: transparent;
+}
+/* Shade the photo gently behind the white links, without a hard edge. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -80%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(#100f0dd1, #100f0d75 48%, transparent);
+  opacity: 0;
+  transition: opacity .25s;
+}
+header.over-hero::before { opacity: 1; }
+header.scrolling::before {
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(black 50%, transparent);
+}
+header.over-hero :focus-visible, .hero :focus-visible, .booking :focus-visible {
+  outline-color: white;
 }
 .wordmark {
   justify-self: start;
@@ -72,10 +97,8 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
 .actions { justify-self: end; gap: 2vw; grid-column: 3; }
 .menu { display: none; }
 .button {
-  --fill: var(--umber);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  --hover-bg: #302b25;
+  --hover-fg: white;
   background: var(--taupe);
   color: white;
   justify-content: center;
@@ -85,16 +108,7 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
   min-height: 56px;
   padding-inline: 32px;
   border-radius: 100px;
-  transition: transform .25s ease, color .25s ease;
-}
-.button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--fill);
-  transform: translateY(101%);
-  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .25s ease, color .25s, background-color .28s, box-shadow .28s;
 }
 .actions .button { min-height: 45px; padding-inline: 26px; font-size: 14px; }
 .text-link {
@@ -107,13 +121,24 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
   transition: color .25s;
 }
 .text-link:hover, .social:hover, .details a:hover { color: var(--umber); }
-@media (hover: hover) {
-  .button:hover { transform: translateY(-2px); }
-  .button:hover::before { transform: translateY(0); }
-  .booking .button:hover { color: #252320; }
+header.over-hero .social:hover { color: #f1cfaa; }
+:where(header.over-hero, .booking) .button {
+  --hover-bg: var(--paper);
+  --hover-fg: #252320;
+  background-color: transparent;
+  border: 1px solid white;
 }
-.button:focus-visible::before { transform: translateY(0); }
-.booking .button:focus-visible { color: #252320; }
+.hero .button {
+  --hover-bg: var(--umber);
+  color: #252320;
+  background-color: var(--paper);
+}
+.button:is(:hover, :focus-visible) {
+  background-color: var(--hover-bg);
+  color: var(--hover-fg);
+  box-shadow: 0 7px 18px #16120b30;
+  transform: translateY(-3px) scale(1.035);
+}
 .button:active { transform: scale(.96); transition-duration: .12s; }
 
 .hero, .booking {
@@ -126,8 +151,8 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
   background: #252320;
 }
 .hero {
-  min-height: clamp(560px, calc(100svh - var(--header)), 68vw);
-  padding: 80px var(--inset) 110px;
+  min-height: clamp(640px, 100svh, 74vw);
+  padding: calc(var(--header) + 60px) var(--inset) 110px;
 }
 .interior {
   z-index: -2;
@@ -143,11 +168,9 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
   background: linear-gradient(90deg, #1414119e, #14141183 37%, #1414110a 82%),
     linear-gradient(transparent 72%, #16151159);
 }
-.hero .button { --fill: #dcd6cd; color: #252320; background: var(--paper); }
-.hero .text-link:hover { color: var(--paper); }
-.hero .label { color: inherit; }
+.hero .text-link:hover { color: #f1cfaa; }
 .intro { width: fit-content; }
-.intro h1, .intro .label, .intro .text-link { text-shadow: 0 1px 12px #1414114d; }
+.intro h1, .intro .text-link { text-shadow: 0 1px 12px #1414114d; }
 .label, .scroll, h3 {
   display: flex;
   align-items: center;
@@ -159,7 +182,6 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
 }
 .label { gap: 13px; color: var(--taupe); }
 .label::before { content: ""; width: 38px; height: 1px; background: currentColor; }
-.label span { height: 4px; width: 4px; background: currentColor; border-radius: 50%; }
 h1, h2 { font-weight: 450; letter-spacing: -.05em; }
 h1 {
   font-size: clamp(76px, min(7.7vw, 13svh), 170px);
@@ -238,7 +260,6 @@ figcaption { font-size: clamp(18px, 1.5vw, 30px); margin-top: 16px; }
 .backdrop { position: absolute; inset: 0; z-index: -1; }
 .backdrop img { object-fit: cover; object-position: 70% 30%; opacity: .67; }
 .booking h2 { font-size: clamp(32px, 3.6vw, 74px); margin: 0; text-transform: uppercase; letter-spacing: .1em; }
-.booking .button { --fill: var(--paper); border: 1px solid white; background: transparent; }
 .visit { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
 .details { display: flex; flex-wrap: wrap; gap: 3vw; line-height: 1.8; }
 h3 { margin-bottom: 22px; color: var(--umber); }
@@ -250,7 +271,7 @@ footer a:last-child { justify-self: end; }
 
 @media (max-width: 1100px) {
   :root { --edge: 4vw; --inset: 6vw; }
-  .hero { min-height: clamp(550px, calc(100svh - var(--header)), 78vw); }
+  .hero { min-height: clamp(625px, 100svh, 86vw); }
   .interior { object-position: 55% center; }
   .services { gap: 6%; }
   .cta .button { padding-inline: 24px; }
@@ -287,7 +308,7 @@ footer a:last-child { justify-self: end; }
   nav a { font-size: 21px; line-height: 1.8; border-top: 1px solid var(--line); }
   nav a::after, .scroll { display: none; }
   nav a[aria-current] { color: var(--umber); font-weight: 650; }
-  .hero { min-height: clamp(505px, calc(100svh - var(--header)), 780px); padding: 90px var(--inset) 65px; align-items: end; }
+  .hero { min-height: clamp(570px, 100svh, 848px); padding: 120px var(--inset) 65px; align-items: end; }
   .interior { object-position: 68% center; }
   .hero::after { background: linear-gradient(to top, #13130fe6, #1414136b 63%, #14141111); }
   h1 { font-size: clamp(55px, 15.2vw, 84px); margin: .4em 0 .6em -.045em; }
@@ -375,6 +396,6 @@ footer a:last-child { justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .button:is(:hover, :active), .scroll:hover::before { transform: none; }
+  .button:is(:hover, :focus-visible, :active), .scroll:hover::before { transform: none; }
   *, *::before, *::after { transition: none !important; }
 }

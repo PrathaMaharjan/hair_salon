@@ -13,12 +13,18 @@ const links = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  const [appearance, setAppearance] = useState("over-hero");
   const [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const sections = links.map(([id]) => document.getElementById(id)!);
+    const header = document.querySelector("header")!;
     function update() {
+      // Section anchors can land a fraction of a pixel below the sticky header.
+      const overHero = sections[0].getBoundingClientRect().bottom > header.offsetHeight + 1;
+      const overlay = window.scrollY > 48 ? "over-hero scrolling" : "over-hero";
+      setAppearance(overHero ? overlay : "");
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * 0.32);
       setActive(atEnd ? "visit" : current.at(-1)?.id ?? "home");
@@ -34,6 +40,7 @@ export default function Navigation() {
 
   return (
     <header
+      className={open ? undefined : appearance}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}

@@ -6,7 +6,6 @@ export default function Hero() {
     <section id="home" className="hero" aria-labelledby="welcome">
       <Image className="interior" src="/images/salon.webp" alt="" fill preload />
       <div className="intro">
-        
         <h1 id="welcome">Good hair,<br />your way.</h1>
         <div className="cta">
           <Book />
