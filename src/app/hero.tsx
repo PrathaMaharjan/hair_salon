@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Arrow, Book } from "./common";
+import { Book } from "./common";
 
 export default function Hero() {
   return (
@@ -10,10 +10,10 @@ export default function Hero() {
         <h1 id="welcome">Good hair,<br />your way.</h1>
         <div className="cta">
           <Book />
-          <a className="text-link" href="#services">Our services <Arrow angle={90} /></a>
+          <a className="text-link" href="#services">Our services</a>
         </div>
       </div>
-      <a className="scroll" href="#services"><Arrow angle={90} /> Scroll to explore</a>
+      <a className="scroll" href="#services">Scroll to explore</a>
     </section>
   );
 }
