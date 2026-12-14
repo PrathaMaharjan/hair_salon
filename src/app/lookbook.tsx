@@ -45,31 +45,31 @@ export default function Lookbook() {
           <p className="label">Style inspiration</p>
           <h2 id="lookbook-title">The lookbook</h2>
         </div>
-        <div className="gallery-actions">
-          <a className="text-link" href={instagram}>See our work on Instagram</a>
-          <div className="gallery-controls">
-            {[-1, 1].map(direction => (
-              <button key={direction} type="button" aria-controls="styles"
-                aria-label={direction === -1 ? "Previous hairstyle" : "Next hairstyle"}
-                onClick={() => move(direction)}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  strokeWidth="1.5" aria-hidden="true">
-                  <path d="M3 12h17m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-            ))}
-          </div>
-        </div>
+        <a className="text-link" href={instagram}>See our work on Instagram</a>
       </div>
-      <div className="looks" id="styles" ref={track} tabIndex={0} role="group" aria-label="Hairstyles">
-        {looks.map(({ src, title, alt, position }) => (
-          <figure key={src} data-reveal>
-            <div className="crop">
-              <Image src={`/images/${src}.webp`} alt={alt} fill style={{ objectPosition: position }} />
-            </div>
-            <figcaption>{title}</figcaption>
-          </figure>
-        ))}
+      <div className="gallery">
+        <div className="gallery-controls">
+          {[-1, 1].map(direction => (
+            <button key={direction} type="button" aria-controls="styles"
+              aria-label={direction === -1 ? "Previous hairstyle" : "Next hairstyle"}
+              onClick={() => move(direction)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.5" aria-hidden="true">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          ))}
+        </div>
+        <div className="looks" id="styles" ref={track} tabIndex={0} role="group" aria-label="Hairstyles">
+          {looks.map(({ src, title, alt, position }) => (
+            <figure key={src} data-reveal>
+              <div className="crop">
+                <Image src={`/images/${src}.webp`} alt={alt} fill style={{ objectPosition: position }} />
+              </div>
+              <figcaption>{title}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

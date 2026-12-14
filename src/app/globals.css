@@ -236,12 +236,26 @@ summary::after {
 summary:hover, details[open] summary { color: var(--umber); }
 details[open] summary::after { transform: rotate(45deg); }
 details p { padding: 0 24px 22px 0; font-weight: 400; max-width: 54ch; }
-.lookbook { padding-top: 0; scroll-margin-top: 36px; }
+.lookbook {
+  --rail: max(64px, var(--inset));
+  padding: 0 var(--rail) var(--space);
+  scroll-margin-top: 36px;
+}
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 44px; }
-.gallery-actions, .gallery-controls { display: flex; align-items: center; }
-.gallery-actions { gap: 2.5vw; }
-.gallery-controls { gap: 10px; }
+.gallery { position: relative; }
+.gallery-controls {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 22px);
+  transform: translateY(-50%);
+  inset-inline: calc((var(--rail) + 46px) / -2);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
 .gallery-controls button {
+  pointer-events: auto;
+  background: var(--paper);
   display: grid;
   place-items: center;
   width: 46px;
@@ -349,10 +363,15 @@ footer a:last-child { justify-self: end; }
   .button { min-height: 50px; padding-inline: 24px; font-size: 14px; }
   h2 { font-size: clamp(38px, 9vw, 54px); }
   .section-heading { display: block; margin-bottom: 30px; }
-  .gallery-actions { justify-content: space-between; margin-top: 24px; }
-  .gallery-actions .text-link { font-size: 14px; }
-  .gallery-controls { gap: 8px; }
-  .gallery-controls button { width: 44px; height: 44px; }
+  .lookbook { --rail: var(--inset); }
+  .section-heading .text-link { margin-top: 18px; font-size: 14px; }
+  .gallery-controls { inset-inline: calc(8px - var(--rail)); top: calc(50% - 16px); }
+  .gallery-controls button {
+    width: 44px;
+    height: 44px;
+    border-color: var(--line);
+    box-shadow: 0 2px 8px #2523201a;
+  }
   .looks { --gap: 4vw; grid-auto-columns: 100%; }
   .looks figure:nth-child(even) { margin: 0; }
   figcaption { font-size: clamp(15px, 4vw, 21px); margin-top: 6px; }
@@ -364,7 +383,6 @@ footer a:last-child { justify-self: end; }
 }
 @media (max-width: 375px) {
   .wordmark { font-size: 14px; }
-  .gallery-actions .text-link { font-size: 12px; }
   .actions { gap: 6px; }
   .cta { gap: 14px; flex-wrap: wrap; }
   .cta .button { padding-inline: 13px; }
