@@ -98,12 +98,12 @@ export default function Home() {
           <div className="details">
             <div>
               <h3>The salon</h3>
-              <address>Bishal Chowk – Nakhipot Road<br />Lalitpur 44700, Nepal</address>
+              <address>Bishal Chowk, Nakhipot Road<br />Lalitpur 44700, Nepal</address>
               <a className="text-link" href={map}>Get directions <Arrow /></a>
             </div>
             <div>
               <h3>Opening hours</h3>
-              <p>Every day<br />10 am – 7 pm</p>
+              <p>Every day<br />10 am to 7 pm</p>
             </div>
             <div>
               <h3>Appointments</h3>
